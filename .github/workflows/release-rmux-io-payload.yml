@@ -22,7 +22,7 @@ permissions: {}
 jobs:
   prepare:
     name: Prepare exact manual site handoff
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
