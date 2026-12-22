@@ -37,7 +37,7 @@ permissions: {}
 jobs:
   prepare:
     name: Verify exact Snap candidate retry evidence
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       actions: read
@@ -81,7 +81,7 @@ jobs:
   retry:
     name: Retry exact Snap candidate payload once
     needs: prepare
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     permissions:
