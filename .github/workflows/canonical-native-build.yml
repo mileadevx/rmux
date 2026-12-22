@@ -30,7 +30,7 @@ permissions: {}
 jobs:
   build-linux-x86-64:
     name: Canonical build linux-x86_64
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     permissions:
       actions: read
@@ -76,7 +76,7 @@ jobs:
 
   build-linux-aarch64:
     name: Canonical build linux-aarch64
-    runs-on: ubuntu-22.04-arm
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     permissions:
       actions: read
@@ -234,7 +234,7 @@ jobs:
   smoke-linux-x86-64:
     name: Canonical smoke linux-x86_64
     needs: build-linux-x86-64
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       actions: read
@@ -263,7 +263,7 @@ jobs:
   smoke-linux-aarch64:
     name: Canonical smoke linux-aarch64
     needs: build-linux-aarch64
-    runs-on: ubuntu-22.04-arm
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     permissions:
       actions: read
@@ -395,7 +395,7 @@ jobs:
       - smoke-macos-x86-64
       - smoke-macos-aarch64
       - smoke-windows-x86-64
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions: {}
     steps:
