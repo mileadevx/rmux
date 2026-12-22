@@ -37,7 +37,7 @@ permissions: {}
 jobs:
   prepare:
     name: Verify exact Chocolatey retry evidence
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       actions: read

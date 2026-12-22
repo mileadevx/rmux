@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   publish:
     name: Publish exact crates.io package set
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     permissions:

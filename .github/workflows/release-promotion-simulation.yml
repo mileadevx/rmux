@@ -80,7 +80,7 @@ jobs:
   policy-audit:
     name: Audit exact live policy without publication authority
     needs: prepare-policy-audit
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release-policy-audit
     permissions:
@@ -122,7 +122,7 @@ jobs:
   verify-simulation:
     name: Exercise exact candidate promotion without publication
     needs: policy-audit
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 25
     permissions:
       actions: read

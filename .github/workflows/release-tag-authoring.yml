@@ -56,7 +56,7 @@ permissions: {}
 jobs:
   verify-tag-inputs:
     name: Verify exact candidate before tag approval
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
@@ -198,7 +198,7 @@ jobs:
   create-signed-tag:
     name: Create exact signed annotated tag
     needs: verify-tag-inputs
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release-tagging
     permissions:
@@ -353,7 +353,7 @@ jobs:
   dispatch-promoter:
     name: Dispatch the promoter on the exact signed tag ref
     needs: create-signed-tag
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       actions: write

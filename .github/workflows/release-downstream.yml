@@ -36,7 +36,7 @@ permissions: {}
 jobs:
   prepare-plan:
     name: Prepare non-authoritative downstream plan
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
@@ -219,7 +219,7 @@ jobs:
   verify-downstream-authority:
     name: Verify exact downstream repository authority audit
     needs: prepare-plan
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read

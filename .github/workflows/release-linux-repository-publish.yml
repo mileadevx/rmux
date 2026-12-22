@@ -21,7 +21,7 @@ permissions: {}
 jobs:
   publish:
     name: Publish exact APT and RPM repository trees
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     environment: release-publication
     permissions:

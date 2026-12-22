@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   audit:
     name: Audit exact downstream repository authority
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release-publication
     permissions:

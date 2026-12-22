@@ -29,7 +29,7 @@ jobs:
   source-gates:
     name: Release source gates
     if: ${{ false }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 240
     outputs:
       package_version: ${{ steps.release_identity.outputs.package_version }}
@@ -611,7 +611,7 @@ jobs:
   validate-external-configuration:
     name: Validate external rollout configuration
     if: ${{ false }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     environment: release
     env:
@@ -657,7 +657,7 @@ jobs:
 
   package-repository-snapshot:
     name: Snapshot retained Linux package history
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release
     needs:
@@ -709,7 +709,7 @@ jobs:
 
   prepare-release:
     name: Prepare signed release draft
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     environment: release
     permissions:
@@ -1086,7 +1086,7 @@ jobs:
   publish-snap:
     name: Publish Snap ${{ matrix.snap-arch }} candidate
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 90
     needs:
       - publish
@@ -1302,7 +1302,7 @@ jobs:
   publish:
     name: Publish canonical GitHub release
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     permissions:
@@ -1365,7 +1365,7 @@ jobs:
   publish-linux-repositories:
     name: Publish APT and RPM repositories
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) && needs.source-gates.outputs.is_prerelease != 'true' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     needs:
