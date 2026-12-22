@@ -25,7 +25,7 @@ permissions: {}
 jobs:
   aggregate:
     name: Aggregate exact ${{ inputs.phase }} channel results
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       actions: read
