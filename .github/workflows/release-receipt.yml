@@ -35,7 +35,7 @@ permissions: {}
 jobs:
   receipt-only:
     name: Verify immutable Release and create receipt
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
@@ -74,7 +74,7 @@ jobs:
   audit-downstream-authority:
     name: Audit live downstream repository authority
     needs: receipt-only
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release-publication
     permissions:
@@ -143,7 +143,7 @@ jobs:
   preflight-crates-oidc:
     name: Verify crates.io Trusted Publishing authority
     needs: [downstream-preparation]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     environment: release
     permissions:
@@ -156,7 +156,7 @@ jobs:
     name: Build exact signed Linux repository trees
     needs: [downstream-preparation]
     if: inputs.release_kind == 'stable'
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     permissions:
@@ -187,7 +187,7 @@ jobs:
   publish-homebrew-tap:
     name: Publish exact Homebrew tap formula
     needs: [downstream-preparation, preflight-crates-oidc]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     environment: release-publication
     concurrency:
@@ -218,7 +218,7 @@ jobs:
   publish-scoop:
     name: Publish exact Scoop manifest
     needs: [downstream-preparation, preflight-crates-oidc]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     environment: release-publication
     concurrency:
@@ -249,7 +249,7 @@ jobs:
   publish-web-share:
     name: Publish exact Web Share WASM bytes
     needs: [downstream-preparation, preflight-crates-oidc]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     environment: release-publication
     concurrency:
@@ -281,7 +281,7 @@ jobs:
     name: Publish exact signed APT and RPM repositories
     needs: [downstream-preparation, preflight-crates-oidc, build-linux-repository, publish-homebrew-tap, publish-scoop, publish-web-share]
     if: ${{ !cancelled() && !failure() && inputs.release_kind == 'stable' }}
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     environment: release-publication
     concurrency:
@@ -448,7 +448,7 @@ jobs:
     name: Publish exact Snap candidate revisions
     needs: [downstream-preparation, record-homebrew-core, record-winget, record-snap-stable, publish-chocolatey]
     if: ${{ !cancelled() && !failure() }}
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 30
     environment: release
     concurrency:
