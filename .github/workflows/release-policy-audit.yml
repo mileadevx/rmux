@@ -62,7 +62,7 @@ permissions: {}
 jobs:
   prepare-policy-audit:
     name: Prepare exact policy audit inputs
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: read
