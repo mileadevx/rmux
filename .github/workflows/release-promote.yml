@@ -37,7 +37,7 @@ permissions: {}
 jobs:
   verify-candidate:
     name: Verify candidate, tag, provenance, and exact bytes
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       actions: read
@@ -329,7 +329,7 @@ jobs:
   policy-audit:
     name: Audit exact live release policy
     needs: prepare-policy-audit
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     environment: release-policy-audit
     permissions:
@@ -369,7 +369,7 @@ jobs:
   authorize-promotion:
     name: Create short-lived promotion authorization
     needs: [verify-candidate, policy-audit]
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       actions: read
