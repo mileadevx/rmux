@@ -34,7 +34,7 @@ concurrency:
 jobs:
   seal-candidate:
     name: Seal exact candidate without publication authority
-    runs-on: ubuntu-22.04
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 15
     permissions:
       actions: read
