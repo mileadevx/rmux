@@ -208,7 +208,7 @@ jobs:
       always() && github.event_name == 'workflow_dispatch' &&
       inputs.release_qualification
     needs: [release-candidate-delta-gate, release-canonical-native]
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     timeout-minutes: 5
     permissions: {}
     steps:
@@ -878,7 +878,7 @@ jobs:
   platform-runtime:
     name: Platform build and smoke on ${{ matrix.os }}
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.release_qualification) }}
-    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER_2204 || matrix.os }}
     timeout-minutes: 180
     strategy:
       fail-fast: false

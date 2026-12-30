@@ -21,7 +21,7 @@ permissions: {}
 jobs:
   prepare:
     name: Materialize exact channel payloads
-    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
+    runs-on: ${{ vars.CI_LINUX_RUNNER_2204 || 'ubuntu-22.04' }}
     timeout-minutes: 25
     permissions:
       actions: read
