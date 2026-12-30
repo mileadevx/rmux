@@ -62,7 +62,7 @@ permissions: {}
 jobs:
   prepare-policy-audit:
     name: Prepare exact policy audit inputs
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || 'ubuntu-22.04' }}
     timeout-minutes: 5
     permissions:
       contents: read

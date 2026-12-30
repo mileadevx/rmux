@@ -29,7 +29,7 @@ jobs:
   source-gates:
     name: Release source gates
     if: ${{ false }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 240
     outputs:
       package_version: ${{ steps.release_identity.outputs.package_version }}
@@ -142,13 +142,13 @@ jobs:
     name: Build ${{ matrix.target }}
     needs:
       - source-gates
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
         include:
-          - os: self-hosted
+          - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
             platform-label: linux-x86_64
             binary: rmux
@@ -495,7 +495,7 @@ jobs:
 
   platform-gates:
     name: Native release gate on ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
     timeout-minutes: 180
     needs:
       - source-gates
@@ -552,7 +552,7 @@ jobs:
 
   snap:
     name: Build Snap ${{ matrix.snap-arch }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.os == 'ubuntu-22.04' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204' || matrix.os == 'ubuntu-22.04-arm' && vars.CI_LINUX_RUNNER && 'blacksmith-4vcpu-ubuntu-2204-arm' || matrix.os }}
     timeout-minutes: 60
     needs:
       - source-gates
@@ -560,7 +560,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: self-hosted
+          - os: ubuntu-22.04
             snap-arch: amd64
           - os: ubuntu-22.04-arm
             snap-arch: arm64
@@ -611,7 +611,7 @@ jobs:
   validate-external-configuration:
     name: Validate external rollout configuration
     if: ${{ false }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 5
     environment: release
     env:
@@ -657,7 +657,7 @@ jobs:
 
   package-repository-snapshot:
     name: Snapshot retained Linux package history
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 10
     environment: release
     needs:
@@ -709,7 +709,7 @@ jobs:
 
   prepare-release:
     name: Prepare signed release draft
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 90
     environment: release
     permissions:
@@ -1086,7 +1086,7 @@ jobs:
   publish-snap:
     name: Publish Snap ${{ matrix.snap-arch }} candidate
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 90
     needs:
       - publish
@@ -1302,7 +1302,7 @@ jobs:
   publish:
     name: Publish canonical GitHub release
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     environment: release
     permissions:
@@ -1365,7 +1365,7 @@ jobs:
   publish-linux-repositories:
     name: Publish APT and RPM repositories
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_external_package_publish) && needs.source-gates.outputs.is_prerelease != 'true' }}
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 30
     environment: release
     needs:
